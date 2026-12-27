@@ -114,7 +114,44 @@ class ContactsWindow(QWidget):
             )
 
     def update_contact(self):
-        pass
+        if self.loaded_phone is None:
+            QMessageBox.warning(
+                self, 'Update Contact', 'Search for a contact first'
+            )
+            return
+
+        first_name = self.first_name.text().strip()
+        last_name = self.last_name.text().strip()
+        phone = self.phone.text().strip()
+        age = self.age.value()
+
+        if first_name == '' or last_name == '' or phone == '':
+            QMessageBox.warning(
+                self, 'Update Contact', 'Please fill all required fields'
+            )
+            return
+
+        if age == -1:
+            age = None
+
+        success = self.db.update_contact(
+            self.loaded_phone,
+            first_name,
+            last_name,
+            phone,
+            age
+        )
+
+        if success:
+            self.loaded_phone = phone
+
+            QMessageBox.information(
+                self, 'Update Contact', 'Contact updated successfully'
+            )
+        else:
+            QMessageBox.warning(
+                self, 'Update Contact', 'Unable to update contact'
+            )
 
 
 if __name__ == '__main__':
