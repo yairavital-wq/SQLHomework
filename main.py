@@ -45,6 +45,9 @@ class ContactsWindow(QWidget):
         self.age.setMaximum(200)
         self.age.setValue(0)
 
+        self.note_label = QLabel('To update a contact, search by phone first.', self)
+        self.note_label.setGeometry(10, 205, 400, 25)
+
         self.search_button = QPushButton('Search By Phone', self)
         self.search_button.setGeometry(270, 120, 140, 30)
         self.search_button.clicked.connect(self.search_by_phone)
