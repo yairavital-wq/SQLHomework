@@ -58,7 +58,30 @@ class ContactsWindow(QWidget):
         self.update_button.clicked.connect(self.update_contact)
 
     def search_by_phone(self):
-        pass
+        phone = self.phone.text().strip()
+
+        contact = self.db.get_contact(phone)
+
+        if contact is None:
+            self.loaded_phone = None
+            self.first_name.clear()
+            self.last_name.clear()
+            self.age.setValue(-1)
+
+            QMessageBox.warning(
+                self, 'Search', 'Contact not found'
+            )
+        else:
+            self.first_name.setText(contact[1])
+            self.last_name.setText(contact[2])
+            self.phone.setText(contact[3])
+
+            if contact[4] is None:
+                self.age.setValue(-1)
+            else:
+                self.age.setValue(contact[4])
+
+            self.loaded_phone = contact[3]
 
     def add_contact(self):
         pass
