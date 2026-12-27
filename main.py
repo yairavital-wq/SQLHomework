@@ -1,0 +1,75 @@
+from PySide6.QtWidgets import QApplication, QWidget
+from PySide6.QtWidgets import QPushButton, QLabel, QLineEdit
+from PySide6.QtWidgets import QSpinBox, QMessageBox
+
+from database import Database
+
+
+class ContactsWindow(QWidget):
+    def __init__(self):
+        super().__init__()
+
+        self.db = Database()
+        self.loaded_phone = None
+
+        self.setup_ui()
+
+    def setup_ui(self):
+        self.setWindowTitle('Contact Management')
+        self.setGeometry(500, 200, 420, 300)
+
+        self.first_name_label = QLabel('First Name', self)
+        self.first_name_label.setGeometry(10, 20, 100, 30)
+
+        self.first_name = QLineEdit('', self)
+        self.first_name.setGeometry(110, 20, 150, 30)
+
+        self.last_name_label = QLabel('Last Name', self)
+        self.last_name_label.setGeometry(10, 70, 100, 30)
+
+        self.last_name = QLineEdit('', self)
+        self.last_name.setGeometry(110, 70, 150, 30)
+
+        self.phone_label = QLabel('Phone', self)
+        self.phone_label.setGeometry(10, 120, 100, 30)
+
+        self.phone = QLineEdit('', self)
+        self.phone.setGeometry(110, 120, 150, 30)
+
+        self.age_label = QLabel('Age', self)
+        self.age_label.setGeometry(10, 170, 100, 30)
+
+        self.age = QSpinBox(self)
+        self.age.setGeometry(110, 170, 150, 30)
+        self.age.setMinimum(-1)
+        self.age.setMaximum(200)
+        self.age.setValue(-1)
+
+        self.search_button = QPushButton('Search By Phone', self)
+        self.search_button.setGeometry(270, 120, 140, 30)
+        self.search_button.clicked.connect(self.search_by_phone)
+
+        self.add_button = QPushButton('Add', self)
+        self.add_button.setGeometry(70, 240, 120, 30)
+        self.add_button.clicked.connect(self.add_contact)
+
+        self.update_button = QPushButton('Update', self)
+        self.update_button.setGeometry(220, 240, 120, 30)
+        self.update_button.clicked.connect(self.update_contact)
+
+    def search_by_phone(self):
+        pass
+
+    def add_contact(self):
+        pass
+
+    def update_contact(self):
+        pass
+
+
+if __name__ == '__main__':
+    app = QApplication()
+    window = ContactsWindow()
+    window.show()
+    app.exec()
+    window.db.close()
