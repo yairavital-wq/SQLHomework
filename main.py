@@ -41,9 +41,9 @@ class ContactsWindow(QWidget):
 
         self.age = QSpinBox(self)
         self.age.setGeometry(110, 170, 150, 30)
-        self.age.setMinimum(-1)
+        self.age.setMinimum(0)
         self.age.setMaximum(200)
-        self.age.setValue(-1)
+        self.age.setValue(0)
 
         self.search_button = QPushButton('Search By Phone', self)
         self.search_button.setGeometry(270, 120, 140, 30)
@@ -66,7 +66,7 @@ class ContactsWindow(QWidget):
             self.loaded_phone = None
             self.first_name.clear()
             self.last_name.clear()
-            self.age.setValue(-1)
+            self.age.setValue(0)
 
             QMessageBox.warning(
                 self, 'Search', 'Contact not found'
@@ -77,14 +77,41 @@ class ContactsWindow(QWidget):
             self.phone.setText(contact[3])
 
             if contact[4] is None:
-                self.age.setValue(-1)
+                self.age.setValue(0)
             else:
                 self.age.setValue(contact[4])
 
             self.loaded_phone = contact[3]
 
     def add_contact(self):
-        pass
+        first_name = self.first_name.text().strip()
+        last_name = self.last_name.text().strip()
+        phone = self.phone.text().strip()
+        age = self.age.value()
+
+        if first_name == '' or last_name == '' or phone == '':
+            QMessageBox.warning(
+                self, 'Add Contact', 'Please fill all required fields'
+            )
+            return
+
+        if age == 0:
+            age = None
+
+        success = self.db.add_contact(
+            first_name, last_name, phone, age
+        )
+
+        if success:
+            self.loaded_phone = None
+
+            QMessageBox.information(
+                self, 'Add Contact', 'Contact added successfully'
+            )
+        else:
+            QMessageBox.warning(
+                self, 'Add Contact', 'Contact already exists'
+            )
 
     def update_contact(self):
         pass
